@@ -138,14 +138,3 @@ def load_datasets(data_dir: str = "data/raw") -> Dict[str, pd.DataFrame]:
     """
     loader = HallucinationDataLoader(data_dir)
     return loader.load_all_datasets()
-
-
-if __name__ == "__main__":
-    # Test the loader
-    print("Testing data loader...")
-    datasets = load_datasets()
-    
-    for name, df in datasets.items():
-        print(f"\n{name}:")
-        print(f"  Shape: {df.shape}")
-        print(f"  Columns: {df.columns.tolist()}")
