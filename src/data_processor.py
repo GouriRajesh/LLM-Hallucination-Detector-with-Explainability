@@ -4,8 +4,7 @@ Cleans and standardizes datasets into a unified format for training
 """
 
 import pandas as pd
-import numpy as np
-from typing import List, Dict
+from typing import Dict
 import os
 
 
@@ -277,13 +276,3 @@ def process_all_data(
         print(f"{key}: {value}")
     
     return splits
-
-
-if __name__ == "__main__":
-    # Test the processor with sample data
-    print("Testing data processor...")
-    
-    # We would normally load real data here
-    # from data_loader import load_datasets
-    # raw_datasets = load_datasets()
-    # splits = process_all_data(raw_datasets)

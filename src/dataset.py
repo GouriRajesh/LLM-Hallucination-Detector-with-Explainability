@@ -7,7 +7,7 @@ import torch
 from torch.utils.data import Dataset
 import pandas as pd
 from transformers import AutoTokenizer
-from typing import Dict, List
+from typing import Dict
 
 
 class HallucinationDataset(Dataset):
@@ -152,25 +152,3 @@ def create_dataloaders(
     print(f"  Test: {len(test_dataset)} examples, {len(dataloaders['test'])} batches")
     
     return dataloaders
-
-
-if __name__ == "__main__":
-    # Test the dataset
-    print("Testing HallucinationDataset...")
-    
-    # Load sample data
-    import pandas as pd
-    from transformers import AutoTokenizer
-    
-    sample_data = pd.DataFrame({
-        'text': ['The sky is green.', 'Water is H2O.'],
-        'context': ['What color is the sky?', 'What is the chemical formula for water?'],
-        'label': [1, 0]
-    })
-    
-    tokenizer = AutoTokenizer.from_pretrained('bert-base-uncased')
-    dataset = HallucinationDataset(sample_data, tokenizer)
-    
-    print(f"Dataset length: {len(dataset)}")
-    print(f"First example: {dataset[0]}")
-    print(f"Class weights: {dataset.get_class_weights()}")

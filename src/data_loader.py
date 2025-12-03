@@ -6,8 +6,7 @@ Downloads and loads hallucination datasets from HuggingFace
 import os
 from datasets import load_dataset
 import pandas as pd
-from typing import Dict, Tuple
-from tqdm import tqdm
+from typing import Dict
 
 
 class HallucinationDataLoader:
